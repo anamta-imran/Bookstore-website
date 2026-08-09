@@ -1,18 +1,13 @@
-import React from "react";
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import Book from "./components/Book";
-import Card from "./components/Card";
-import Footer from "./components/Footer";
 import Home from "./Pages/Home";
 import Books from "./Pages/Books";
 import Contact from "./Pages/Contact";
 import BestSellers from "./Pages/BestSellers";
-import Catogries from "./Pages/Catogries"
+import Catogries from "./Pages/Catogries";
 import { Route, Routes } from "react-router-dom";
 
 
 function App() {
+  
   let books = [
     {
       id: 1,
