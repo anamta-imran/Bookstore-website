@@ -1,116 +1,52 @@
-import React from 'react'
-import Navbar from '../components/Navbar'
-import Footer from '../components/Footer'
+import { Link } from "react-router-dom";
+import Book from "../components/Book";
 
-const BestSellers = () => {
+const BestSellers = ({ books }) => {
+  const sellers = [...books]
+    .filter((b) => b.rating >= 4.8)
+    .sort((a, b) => b.rating - a.rating);
+
   return (
-    <>
-<Navbar/>
+    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <div className="mb-12 max-w-2xl">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brass">
+          Top picks
+        </p>
+        <h1 className="mt-2 font-display text-4xl font-semibold text-ink sm:text-5xl">
+          Best Sellers
+        </h1>
+        <p className="mt-4 text-base leading-relaxed text-muted">
+          Explore the books loved by thousands of readers — timeless classics,
+          modern favorites, and titles that rarely leave our shelves.
+        </p>
+      </div>
 
-    <section className="min-h-screen bg-[#F2E8DC] pt-28 pb-16">
-      <div className="max-w-7xl mx-auto px-6">
+      <Book data={sellers} showDescription />
 
-        {/* Heading */}
-        <div className="text-center mb-14">
-          <h1 className="text-5xl font-bold text-[#6F4E37]">
-            📚 Best Sellers
-          </h1>
-
-          <p className="mt-4 text-gray-700 text-lg max-w-2xl mx-auto">
-            Explore the books loved by thousands of readers around the world.
-            Discover timeless classics, inspiring stories, and modern
-            bestsellers all in one place.
-          </p>
+      <div className="mt-14 rounded-2xl border border-line bg-surface px-6 py-10 text-center sm:px-10">
+        <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl">
+          Looking for something specific?
+        </h2>
+        <p className="mx-auto mt-3 max-w-md text-sm text-muted">
+          Browse the full catalog or jump into a category that matches your mood.
+        </p>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <Link
+            to="/books"
+            className="rounded-full bg-forest px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-forest-mid"
+          >
+            Shop All Books
+          </Link>
+          <Link
+            to="/catogries"
+            className="rounded-full border border-line px-6 py-2.5 text-sm font-semibold text-ink-soft transition hover:border-forest/30 hover:text-forest"
+          >
+            Explore Categories
+          </Link>
         </div>
-
-        {/* Cards */}
-        <div className="flex flex-wrap justify-center gap-8">
-
-          {/* Book 1 */}
-          <div className="w-72 bg-white rounded-2xl shadow-lg overflow-hidden hover:-translate-y-2 transition">
-            <img
-              src="./atomic.jpg"
-              className="w-full h-80 object-cover"
-            />
-
-            <div className="p-5">
-              <span className="bg-[#D4A373] text-white px-3 py-1 rounded-full text-sm">
-                Best Seller
-              </span>
-
-              <h2 className="text-2xl font-bold mt-4 text-[#6F4E37]">
-                Atomic Habits
-              </h2>
-
-              <p className="text-gray-600 mt-3">
-                Build good habits and break bad ones with practical strategies.
-              </p>
-
-              <button className="mt-6 w-full bg-[#6F4E37] hover:bg-[#8B5E3C] text-white py-3 rounded-xl">
-                Read More
-              </button>
-            </div>
-          </div>
-
-          {/* Book 2 */}
-          <div className="w-72 bg-white rounded-2xl shadow-lg overflow-hidden hover:-translate-y-2 transition">
-            <img
-              src="./money.jpg"
-              className="w-full h-80 object-cover"
-            />
-
-            <div className="p-5">
-              <span className="bg-[#D4A373] text-white px-3 py-1 rounded-full text-sm">
-                Best Seller
-              </span>
-
-              <h2 className="text-2xl font-bold mt-4 text-[#6F4E37]">
-                The Psychology of Money
-              </h2>
-
-              <p className="text-gray-600 mt-3">
-                Learn how people think about money and wealth.
-              </p>
-
-              <button className="mt-6 w-full bg-[#6F4E37] hover:bg-[#8B5E3C] text-white py-3 rounded-xl">
-                Read More
-              </button>
-            </div>
-          </div>
-
-          {/* Book 3 */}
-          <div className="w-72 bg-white rounded-2xl shadow-lg overflow-hidden hover:-translate-y-2 transition">
-            <img
-              src="./alchemist2.jpg"
-              className="w-full h-80 object-cover"
-            />
-
-            <div className="p-5">
-              <span className="bg-[#D4A373] text-white px-3 py-1 rounded-full text-sm">
-                Best Seller
-              </span>
-
-              <h2 className="text-2xl font-bold mt-4 text-[#6F4E37]">
-                The Alchemist
-              </h2>
-
-              <p className="text-gray-600 mt-3">
-                A magical journey of dreams, hope, and destiny.
-              </p>
-
-              <button className="mt-6 w-full bg-[#6F4E37] hover:bg-[#8B5E3C] text-white py-3 rounded-xl">
-                Read More
-              </button>
-            </div>
-          </div>
-
-        </div>
-
       </div>
     </section>
- <Footer/>
-    </>
-  )
-}
+  );
+};
 
-export default BestSellers
+export default BestSellers;

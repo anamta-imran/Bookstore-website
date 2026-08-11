@@ -1,71 +1,46 @@
-
+import { Link } from "react-router-dom";
 
 const Hero = () => {
   return (
-    <>
-    <section className="bg-[#F2E8DC] mt-10 min-h-screen flex items-center">
-      <div className="max-w-7xl mx-auto px-8 grid md:grid-cols-2 gap-16 items-center">
+    <section className="relative min-h-[min(92vh,820px)] overflow-hidden bg-ink">
+      <img
+        src="/hero2.png"
+        alt=""
+        className="absolute inset-0 h-full w-full object-cover object-center opacity-55"
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/35" />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-ink/20" />
 
-        {/* Left Side */}
-        <div>
-          
-
-          <h1 className="text-6xl font-extrabold text-[#6F4E37] leading-tight mt-6">
-            Discover Your
-            <span className="text-[#A67C52]"> Next Favorite </span>
-            Book
-          </h1>
-
-          <p className="text-gray-700 text-lg mt-6 leading-8 max-w-lg">
-            Explore thousands of books across every genre. From timeless
-            classics to modern bestsellers, your next great read starts here.
+      <div className="relative mx-auto flex min-h-[min(92vh,820px)] max-w-7xl items-center px-4 py-20 sm:px-6 lg:px-8">
+        <div className="max-w-xl text-white">
+          <p className="animate-fade-up font-display text-2xl font-medium tracking-wide text-brass-soft sm:text-3xl">
+            BookVerse
           </p>
-
-          <div className="flex gap-5 mt-10">
-            <button className="bg-[#6F4E37] hover:bg-[#8B5E3C] text-white px-8 py-4 rounded-xl font-semibold transition">
-              Browse Books
-            </button>
-
-            <button className="border-2 border-[#6F4E37] text-[#6F4E37] hover:bg-[#6F4E37] hover:text-white px-8 py-4 rounded-xl font-semibold transition">
-              Best Sellers
-            </button>
-          </div>
-
-          {/* Stats */}
-          <div className="flex gap-12 mt-14">
-            <div>
-              <h2 className="text-3xl font-bold text-[#6F4E37]">12K+</h2>
-              <p className="text-gray-600">Books</p>
-            </div>
-
-            <div>
-              <h2 className="text-3xl font-bold text-[#6F4E37]">8K+</h2>
-              <p className="text-gray-600">Readers</p>
-            </div>
-
-            <div>
-              <h2 className="text-3xl font-bold text-[#6F4E37]">500+</h2>
-              <p className="text-gray-600">Authors</p>
-            </div>
+          <h1 className="animate-fade-up animate-delay-1 mt-3 font-display text-5xl font-semibold leading-[1.08] text-balance sm:text-6xl lg:text-7xl">
+            Discover Your Next Great Read
+          </h1>
+          <p className="animate-fade-up animate-delay-2 mt-5 max-w-md text-base leading-relaxed text-white/75 sm:text-lg">
+            Curated titles across fiction, fantasy, finance, and more — chosen
+            for readers who love a beautiful story and a beautiful shelf.
+          </p>
+          <div className="animate-fade-up animate-delay-3 mt-9 flex flex-wrap gap-3">
+            <Link
+              to="/books"
+              className="inline-flex items-center justify-center rounded-full bg-white px-7 py-3 text-sm font-semibold text-ink transition hover:bg-paper"
+            >
+              Shop Books
+            </Link>
+            <Link
+              to="/catogries"
+              className="inline-flex items-center justify-center rounded-full border border-white/35 px-7 py-3 text-sm font-semibold text-white transition hover:border-white hover:bg-white/10"
+            >
+              Explore Categories
+            </Link>
           </div>
         </div>
-
-        {/* Right Side */}
-        <div className="flex justify-center">
-          <img
-            src="./hero2.png"
-            alt="Books"
-            className="w-520px drop-shadow-2xl hover:scale-105 transition duration-500"
-          />
-        </div>
-
       </div>
     </section>
-  
+  );
+};
 
-    
-    </>
-  )
-}
-
-export default Hero
+export default Hero;

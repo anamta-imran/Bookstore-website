@@ -1,84 +1,115 @@
-import React from 'react'
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
-    <>
-    <footer className="bg-[#6F4E37] text-[#F8F5F2] mt-20">
-  <div className="max-w-7xl mx-auto px-8 py-12">
-    <div className="grid md:grid-cols-4 gap-10">
+    <footer className="mt-auto border-t border-line bg-ink text-[#e8ebe7]">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="sm:col-span-2 lg:col-span-1">
+            <Link to="/" className="mb-4 inline-flex items-center gap-3">
+              <img
+                src="/logo.jpg"
+                alt="BookVerse"
+                className="h-11 w-11 rounded-full object-cover ring-1 ring-white/20"
+              />
+              <span className="font-display text-3xl font-semibold tracking-tight">
+                Book<span className="text-brass-soft">Verse</span>
+              </span>
+            </Link>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/65">
+              A curated bookstore for curious minds — classics, bestsellers, and
+              stories that stay with you.
+            </p>
+            <div className="mt-6 flex gap-3">
+              {["X", "Ig", "Fb"].map((label) => (
+                <a
+                  key={label}
+                  href="#"
+                  aria-label={label}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-xs font-medium text-white/70 transition hover:border-brass-soft/50 hover:text-brass-soft"
+                >
+                  {label}
+                </a>
+              ))}
+            </div>
+          </div>
 
-      {/* Logo */}
-      <div>
-        <div className="flex items-center gap-3 mb-4">
-          <img
-            src="./logo.jpg"
-            alt="BookVerse"
-            className="w-12 h-12 rounded-full border-2 border-[#D4A373]"
-          />
-          <h2 className="text-3xl font-bold">
-            Book<span className="text-[#D4A373]">Verse</span>
-          </h2>
+          <div>
+            <h3 className="font-display text-lg font-semibold text-brass-soft">
+              Quick Links
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-white/70">
+              <li>
+                <Link to="/" className="transition hover:text-white">
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link to="/books" className="transition hover:text-white">
+                  Shop Books
+                </Link>
+              </li>
+              <li>
+                <Link to="/catogries" className="transition hover:text-white">
+                  Categories
+                </Link>
+              </li>
+              <li>
+                <Link to="/sellers" className="transition hover:text-white">
+                  Best Sellers
+                </Link>
+              </li>
+              <li>
+                <Link to="/contact" className="transition hover:text-white">
+                  Contact
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-display text-lg font-semibold text-brass-soft">
+              Categories
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-white/70">
+              {["Fantasy", "Romance", "Self Help", "Finance", "Thriller"].map(
+                (cat) => (
+                  <li key={cat}>
+                    <Link
+                      to={`/books?genre=${encodeURIComponent(cat)}`}
+                      className="transition hover:text-white"
+                    >
+                      {cat}
+                    </Link>
+                  </li>
+                )
+              )}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-display text-lg font-semibold text-brass-soft">
+              Contact
+            </h3>
+            <ul className="mt-4 space-y-3 text-sm text-white/70">
+              <li>support@bookverse.com</li>
+              <li>+92 300 1234567</li>
+              <li>Karachi, Pakistan</li>
+            </ul>
+          </div>
         </div>
 
-        <p className="text-[#E8D8C4] text-sm leading-6">
-          Discover thousands of books from every genre. Read, explore, and
-          enjoy your next favorite story.
-        </p>
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-sm text-white/50 sm:flex-row">
+          <p>
+            © {new Date().getFullYear()}{" "}
+            <span className="text-brass-soft">BookVerse</span>. All rights
+            reserved.
+          </p>
+          <p className="text-white/40">Crafted for readers who care about design.</p>
+        </div>
       </div>
+    </footer>
+  );
+};
 
-      {/* Quick Links */}
-      <div>
-        <h3 className="text-xl font-semibold text-[#D4A373] mb-5">
-          Quick Links
-        </h3>
-
-        <ul className="space-y-3">
-          <li><a href="#" className="hover:text-[#D4A373]">Home</a></li>
-          <li><a href="#" className="hover:text-[#D4A373]">Books</a></li>
-          <li><a href="#" className="hover:text-[#D4A373]">Categories</a></li>
-          <li><a href="#" className="hover:text-[#D4A373]">Best Sellers</a></li>
-        </ul>
-      </div>
-
-      {/* Categories */}
-      <div>
-        <h3 className="text-xl font-semibold text-[#D4A373] mb-5">
-          Categories
-        </h3>
-
-        <ul className="space-y-3">
-          <li>Fantasy</li>
-          <li>Romance</li>
-          <li>Self Help</li>
-          <li>Finance</li>
-        </ul>
-      </div>
-
-      {/* Contact */}
-      <div>
-        <h3 className="text-xl font-semibold text-[#D4A373] mb-5">
-          Contact
-        </h3>
-
-        <p className="mb-3">📧 support@bookverse.com</p>
-        <p className="mb-5">📍 Karachi, Pakistan</p>
-
-        
-      </div>
-
-    </div>
-
-    <hr className="border-[#A67C52] my-8" />
-
-    <div className="text-center text-[#E8D8C4]">
-      © 2026 <span className="text-[#D4A373] font-semibold">BookVerse</span>.
-      All Rights Reserved.
-    </div>
-  </div>
-</footer>
-    
-    </>
-  )
-}
-
-export default Footer
+export default Footer;

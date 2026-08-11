@@ -1,11 +1,5 @@
-import React from 'react'
-
-const About = () => {
-  return (
-    <>
-    
-    </>
-  )
+function About() {
+  return null;
 }
 
-export default About
+export default About;

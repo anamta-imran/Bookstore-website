@@ -1,119 +1,169 @@
-import React from 'react'
-import Navbar from '../components/Navbar'
-import Footer from '../components/Footer'
+import { useState } from "react";
 
 const Contact = () => {
- 
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
+  const [submitted, setSubmitted] = useState(false);
+  const [errors, setErrors] = useState({});
+
+  const validate = () => {
+    const next = {};
+    if (!form.name.trim()) next.name = "Please enter your name.";
+    if (!form.email.trim()) next.email = "Please enter your email.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
+      next.email = "Enter a valid email address.";
+    if (!form.subject.trim()) next.subject = "Please add a subject.";
+    if (!form.message.trim()) next.message = "Please write a message.";
+    return next;
+  };
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+    setErrors((prev) => ({ ...prev, [name]: undefined }));
+    setSubmitted(false);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const next = validate();
+    if (Object.keys(next).length) {
+      setErrors(next);
+      return;
+    }
+    setSubmitted(true);
+    setForm({ name: "", email: "", subject: "", message: "" });
+  };
+
+  const fieldClass =
+    "w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm text-ink outline-none transition placeholder:text-muted focus:border-forest/40 focus:ring-2 focus:ring-forest/15";
+
   return (
-    <>
-<Navbar/>
-    <section className="min-h-screen bg-[#F2E8DC] pt-28 pb-16">
-      <div className="max-w-4xl mx-auto px-6">
-
-        {/* Heading */}
-        <div className="text-center mb-12">
-          <h1 className="text-5xl font-bold text-[#6F4E37]">
-            📚 Contact BookVerse
-          </h1>
-
-          <p className="mt-4 text-gray-700 text-lg">
-            We'd love to hear from you! Send us your questions, feedback, or book requests.
+    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brass">
+            Contact
           </p>
+          <h1 className="mt-2 font-display text-4xl font-semibold text-ink sm:text-5xl">
+            Get in touch with BookVerse
+          </h1>
+          <p className="mt-4 max-w-md text-base leading-relaxed text-muted">
+            Questions, feedback, or a book request — we read every message and
+            are happy to help.
+          </p>
+
+          <div className="mt-10 space-y-5 text-sm">
+            <div>
+              <p className="font-medium text-ink">Email</p>
+              <p className="mt-1 text-muted">support@bookverse.com</p>
+            </div>
+            <div>
+              <p className="font-medium text-ink">Phone</p>
+              <p className="mt-1 text-muted">+92 300 1234567</p>
+            </div>
+            <div>
+              <p className="font-medium text-ink">Location</p>
+              <p className="mt-1 text-muted">Karachi, Pakistan</p>
+            </div>
+          </div>
         </div>
 
-        {/* Contact Form */}
-        <div className="bg-white rounded-2xl shadow-xl p-8">
-
-          <form className="space-y-6">
-
-            {/* Name */}
+        <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
+          <form onSubmit={handleSubmit} className="space-y-5" noValidate>
             <div>
-              <label className="block text-[#6F4E37] font-semibold mb-2">
+              <label htmlFor="name" className="mb-2 block text-sm font-medium text-ink">
                 Full Name
               </label>
-
               <input
+                id="name"
+                name="name"
                 type="text"
+                value={form.name}
+                onChange={handleChange}
                 placeholder="Enter your name"
-                className="w-full border-2 border-[#D4A373] rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-[#A67C52]"
+                className={fieldClass}
               />
+              {errors.name && (
+                <p className="mt-1.5 text-xs text-red-700">{errors.name}</p>
+              )}
             </div>
 
-            {/* Email */}
             <div>
-              <label className="block text-[#6F4E37] font-semibold mb-2">
+              <label htmlFor="email" className="mb-2 block text-sm font-medium text-ink">
                 Email
               </label>
-
               <input
+                id="email"
+                name="email"
                 type="email"
+                value={form.email}
+                onChange={handleChange}
                 placeholder="Enter your email"
-                className="w-full border-2 border-[#D4A373] rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-[#A67C52]"
+                className={fieldClass}
               />
+              {errors.email && (
+                <p className="mt-1.5 text-xs text-red-700">{errors.email}</p>
+              )}
             </div>
 
-            {/* Subject */}
             <div>
-              <label className="block text-[#6F4E37] font-semibold mb-2">
+              <label htmlFor="subject" className="mb-2 block text-sm font-medium text-ink">
                 Subject
               </label>
-
               <input
+                id="subject"
+                name="subject"
                 type="text"
-                placeholder="Book Inquiry"
-                className="w-full border-2 border-[#D4A373] rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-[#A67C52]"
+                value={form.subject}
+                onChange={handleChange}
+                placeholder="Book inquiry"
+                className={fieldClass}
               />
+              {errors.subject && (
+                <p className="mt-1.5 text-xs text-red-700">{errors.subject}</p>
+              )}
             </div>
 
-            {/* Message */}
             <div>
-              <label className="block text-[#6F4E37] font-semibold mb-2">
+              <label htmlFor="message" className="mb-2 block text-sm font-medium text-ink">
                 Message
               </label>
-
               <textarea
+                id="message"
+                name="message"
                 rows="5"
-                placeholder="Tell us how we can help you..."
-                className="w-full border-2 border-[#D4A373] rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-[#A67C52]"
-              ></textarea>
+                value={form.message}
+                onChange={handleChange}
+                placeholder="Tell us how we can help..."
+                className={`${fieldClass} resize-y`}
+              />
+              {errors.message && (
+                <p className="mt-1.5 text-xs text-red-700">{errors.message}</p>
+              )}
             </div>
 
-            {/* Button */}
             <button
               type="submit"
-              className="w-full bg-[#6F4E37] hover:bg-[#8B5E3C] text-white py-3 rounded-lg text-lg font-semibold transition duration-300"
+              className="w-full rounded-full bg-forest py-3 text-sm font-semibold text-white transition hover:bg-forest-mid"
             >
-              📖 Send Message
+              Send Message
             </button>
 
+            {submitted && (
+              <p className="text-center text-sm font-medium text-forest">
+                Message sent — thank you for reaching out.
+              </p>
+            )}
           </form>
-
-          {/* Contact Info */}
-          <div className="mt-10 border-t pt-6 border-[#D4A373]">
-            <h2 className="text-2xl font-bold text-[#6F4E37] mb-4">
-              Contact Information
-            </h2>
-
-            <p className="text-gray-700 mb-2">
-              📧 support@bookverse.com
-            </p>
-
-            <p className="text-gray-700 mb-2">
-              📞 +92 300 1234567
-            </p>
-
-            <p className="text-gray-700">
-              📍 Karachi, Pakistan
-            </p>
-          </div>
-
         </div>
-
       </div>
     </section>
-  <Footer/>
-    </>
-  )
-}
+  );
+};
 
-export default Contact
+export default Contact;
